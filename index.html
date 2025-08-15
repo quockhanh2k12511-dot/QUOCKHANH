@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng sinh nhật em iu ❤️</title>
+<style>
+    body {
+        background-color: pink;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    .background-img {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        z-index: -1;
+        pointer-events: none;
+        transition: opacity 2s ease-in-out;
+    }
+    @media (max-width: 768px) {
+        .background-img {
+            object-fit: cover;
+        }
+    }
+    .floating {
+        position: absolute;
+        font-size: 40px;
+        animation: float 10s linear infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+    }
+    #message {
+        position: absolute;
+        font-size: 50px;
+        font-weight: bold;
+        color: red;
+        text-shadow: 0 0 10px white, 0 0 20px yellow, 0 0 30px pink;
+        white-space: nowrap;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 2s ease;
+    }
+    /* Hiệu ứng pháo hoa */
+    .spark {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: gold;
+        border-radius: 50%;
+        animation: sparkAnim 1s ease-out forwards;
+    }
+    @keyframes sparkAnim {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(3); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+    <img class="background-img" id="bg1" src="Nhung.jpg" alt="background" style="opacity:1;">
+    <img class="background-img" id="bg2" src="Nhung1.jpg" alt="background" style="opacity:0;">
+    <img class="background-img" id="bg3" src="Nhung2.jpg" alt="background" style="opacity:0;">
+    <img class="background-img" id="bg4" src="Nhung3.jpg" alt="background" style="opacity:0;">
+ 
+    <!-- Nhạc nền -->
+    <audio id="bg-music" loop>	
+        <source src="motdoi.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="message"></div>
+
+<script>
+    const messages = [
+        "Hôm nay là ngày đặc biệt của em eo! 🎉",
+        "Anh muốn nói với em là ❤️",
+        "Chúc mừng sinh nhật em 🎂",
+        "Chúc em mãi xinh và hạnh phúc ✨",
+        "Yêu em ❤️"
+    ];
+
+    const directions = ["top", "bottom"];
+    let index = 0;
+
+    function showMessage() {
+        const msg = document.getElementById("message");
+        msg.textContent = messages[index];
+        const dir = directions[Math.floor(Math.random() * directions.length)];
+        msg.style.opacity = 0;
+        msg.style.transition = "none";
+
+        if (dir === "top") {
+            msg.style.top = "-100px";
+            msg.style.left = "50%";
+            msg.style.transform = "translateX(-50%) scale(0.8)";
+        } else if (dir === "bottom") {
+            msg.style.top = "100vh";
+            msg.style.left = "50%";
+            msg.style.transform = "translateX(-50%) scale(0.8)";
+        }
+
+        setTimeout(() => {
+            msg.style.transition = "all 1s ease";
+            msg.style.top = "50%";
+            msg.style.transform = "translate(-50%, -50%) scale(1)";
+            msg.style.opacity = 1;
+            createSparks();
+        }, 50);
+
+        let delay = 4000;
+        if (index === messages.length - 1) delay = 7000;
+        index = (index + 1) % messages.length;
+        setTimeout(showMessage, delay);
+    }
+
+    function createFloating() {
+        const icons = ["❤️", "🎂", "💖", "🍰", "💘", "💝"];
+        for (let i = 0; i < 40; i++) {
+            const span = document.createElement("span");
+            span.className = "floating";
+            span.textContent = icons[Math.floor(Math.random() * icons.length)];
+            span.style.left = Math.random() * 100 + "vw";
+            span.style.animationDuration = (6 + Math.random() * 6) + "s";
+            span.style.animationDelay = Math.random() * 10 + "s";
+            document.body.appendChild(span);
+        }
+    }
+
+    // Hiệu ứng pháo hoa
+    function createSparks() {
+        for (let i = 0; i < 20; i++) {
+            const spark = document.createElement("div");
+            spark.className = "spark";
+            spark.style.top = "50%";
+            spark.style.left = "50%";
+            spark.style.background = ["gold", "white", "pink", "red"][Math.floor(Math.random() * 4)];
+            spark.style.transform = `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 1000);
+        }
+    }
+
+    // Play nhạc khi click
+    const audio = document.getElementById('bg-music');
+    audio.preload = "auto";
+    audio.load();
+    document.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().catch(err => console.log("Không thể tự phát:", err));
+        }
+    });
+
+    createFloating();
+    showMessage();
+
+    // Chuyển ảnh nền mượt
+    const bgImgs = document.querySelectorAll('.background-img');
+    let current = 0;
+    function changeBackground() {
+        bgImgs.forEach((img, i) => {
+            img.style.opacity = (i === current) ? 1 : 0;
+        });
+        current = (current + 1) % bgImgs.length;
+    }
+    window.onload = function() {
+        changeBackground();
+        setInterval(changeBackground, 4000);
+    }
+</script>
+</body>
+</html>
